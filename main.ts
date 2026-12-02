@@ -6,9 +6,9 @@ const TOK=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?\d{1,3}(?::\$?[A-Z
 const NT=/^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
 const at=s=>[s.charCodeAt(0)-64,+s.slice(1)];
 const rk=v=>typeof v=='number'?0:typeof v=='string'?1:2;
-const N=v=>typeof v=='number'?v:v===null?0:typeof v=='boolean'?+v:NT.test(v)?+v.replace('%','')/(v.includes('%')?100:1):(()=>{throw K(V0)})();
+const N=v=>typeof v=='number'?v:v===null?0:typeof v=='boolean'?+v:NT.test(v)?+v.replace('%','')/(v.includes('%')?100:1):TH(K(V0));
 const T=v=>typeof v=='string'?v:v===null?'':typeof v=='boolean'?(v?'TRUE':'FALSE'):v===0?'0':''+ +v.toPrecision(15);
-const B=v=>typeof v=='boolean'?v:v===null?false:typeof v=='number'?v!==0:(u=>u=='TRUE'||u=='FALSE'?u=='TRUE':TH(K(V0)))(v.toUpperCase());
+const B=v=>typeof v=='boolean'?v:v===null?false:typeof v=='number'?v!==0:(v=v.toUpperCase())=='TRUE'?true:v=='FALSE'?false:TH(K(V0));
 const Q=(a,b)=>{if(a===null)a=[0,'',false][rk(b)];if(b===null)b=[0,'',false][rk(a)];const x=rk(a),y=rk(b);if(x!=y)return x<y?-1:1;if(x==1)return(a=a.toLowerCase())<(b=b.toLowerCase())?-1:a>b?1:0;return a<b?-1:a>b?1:0};
 const E0=Date.UTC(1899,11,30);
 function P(s){
@@ -37,7 +37,7 @@ function W(text){
  const JT=(a,l,h)=>{if(a.length<l||a.length>h)TH(K(V0))};
  function S(a,left){JT(a,1,2);const t=T(ev(a[0])),n=a.length==2?V(a[1]):1;if(n<0)TH(K(V0));return left?t.slice(0,n):n==0?'':t.slice(-n)}
  function A(a,kk){JT(a,1,1);let n=Math.floor(N(ev(a[0])));if(n<61||n>2958465)TH(K(U0));const w=new Date(E0+n*864e5);return[w.getUTCFullYear(),w.getUTCMonth()+1,w.getUTCDate()][kk]}
- function Y(op,a,b){if(op=='&')return T(a)+T(b);if('<=>'.includes(op[0])){const o=Q(a,b);return eval('o'+op.replace(/^=$/,'==').replace('<>','!=')+'0')}const x=N(a),y=N(b);if(op=='+')return F(x+y);if(op=='-')return F(x-y);if(op=='*')return F(x*y);if(op=='/')return y==0?TH(K(D0)):F(x/y);if(x==0&&y==0)TH(K(U0));if(x==0&&y<0)TH(K(D0));const p=x**y;if(Number.isNaN(p))TH(K(U0));return F(p)}
+ function Y(op,a,b){if(op=='&')return T(a)+T(b);if('<=>'.includes(op[0])){const o=Q(a,b);return{'=':o==0,'<>':o!=0,'<':o<0,'>':o>0,'<=':o<=0,'>=':o>=0}[op]}const x=N(a),y=N(b);if(op=='+')return F(x+y);if(op=='-')return F(x-y);if(op=='*')return F(x*y);if(op=='/')return y==0?TH(K(D0)):F(x/y);if(x==0&&y==0)TH(K(U0));if(x==0&&y<0)TH(K(D0));const p=x**y;if(Number.isNaN(p))TH(K(U0));return F(p)}
  const $={
   SUM:a=>F(U(a).reduce((s,v)=>s+v,0)),
   AVERAGE:a=>{const x=U(a);if(!x.length)TH(K(D0));return F(x.reduce((s,v)=>s+v,0)/x.length)},
